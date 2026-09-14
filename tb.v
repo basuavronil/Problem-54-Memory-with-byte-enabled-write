@@ -13,6 +13,7 @@ module ram_byte_enable_sync_tb;
     // Instantiate Unit Under Test (UUT)
     ram_byte_enable_sync uut (
         .clk(clk),
+        .rst(rst),
         .we(we),
         .addr(addr),
         .byte_en(byte_en),
@@ -20,17 +21,26 @@ module ram_byte_enable_sync_tb;
         .r_data(r_data)
     );
 
-    // Waveform dump configuration for GTKWave / EPWave
     initial begin
         $dumpfile("dump.vcd");
         $dumpvars(0, ram_byte_enable_sync_tb);
     end
 
-    // Clock generation: 100MHz (Period = 10ns)
     always #5 clk = ~clk;
 
     initial begin
-        clk = 0; we = 0; addr = 0; byte_en = 0; w_data = 0;
+        // 1. Initialize and assert Reset
+        clk     = 0;
+        rst     = 1;
+        we      = 0;
+        addr    = 0;
+        byte_en = 0;
+        w_data  = 0;
+
+        // Hold reset across rising edge to initialize memory
+        @(posedge clk);
+        #1;
+        rst = 0;
 
         // Step 1: Write initial full word
         @(posedge clk);
@@ -40,7 +50,6 @@ module ram_byte_enable_sync_tb;
         @(posedge clk);
         we = 0; addr = 2'd0;
         
-        // Output is not ready immediately here! Must wait for next clock edge
         @(posedge clk);
         #1; $display("Sync Read Result -> Addr 0: 0x%h (Expected: 11223344)", r_data);
 
@@ -54,7 +63,6 @@ module ram_byte_enable_sync_tb;
         @(posedge clk);
         #1; $display("Sync Read Result -> Addr 0: 0x%h (Expected: 11229944)", r_data);
 
-        // Hold simulation open for final waveform sampling
         #10;
         $finish;
     end
