@@ -21,5 +21,8 @@ A Verilog implementation of a 4x32-bit Synchronous RAM module (`ram_byte_enable_
 ```
 
 ## Waveform
+<img width="932" height="205" alt="image" src="https://github.com/user-attachments/assets/a8a06f46-0128-4d2b-a3a1-a5279550b662" />
 
 ## Simulation Terminals 
+<img width="407" height="196" alt="image" src="https://github.com/user-attachments/assets/d916dcad-9f3a-40dc-a9a4-003b78d1e2fa" />
+
